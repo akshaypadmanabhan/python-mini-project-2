@@ -40,12 +40,7 @@ def calculate_total_by_category(category: str) -> float:
     return total
 
 def show_expenses() -> None:
-    """
-    Display all stored expenses.
-
-    Returns:
-        None
-    """
+   
     if not expenses:
         print("No expenses recorded.")
         return
@@ -57,20 +52,3 @@ def show_expenses() -> None:
             f"{expense['description']} : ${expense['amount']}"
         )
 
-def run_tests() -> None:
-    """
-    Execute example expense scenarios.
-    """
-    try:
-        add_expense(50, "Food", "Groceries")
-        add_expense(20, "Transport", "Taxi")
-        add_expense(100, "Food", "Restaurant")
-        add_expense(0, "Entertainment", "Cinema")  # Invalid example
-
-    except ValueError as error:
-        print("Error:", error)
-
-    print("\nTotal Expenses:", calculate_total_expenses())
-    print("Total Food Expenses:", calculate_total_by_category("Food"))
-
-    print(show_expenses())
